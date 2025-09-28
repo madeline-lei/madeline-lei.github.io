@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joe's Hotdogs</title>
+</head>
+
+<body>
+    <h1>Joe's Hotdogs</h1>
+    <script>
+        const HOTDOG_PRICE = 4.99;
+        const FRY_PRICE = 3.99;
+        const SODA_PRICE = 1.79;
+
+        let numDogs = prompt("How many hotdogs do you want?");
+        let numFries = prompt("How many fries do you want?");
+        let numSoda = prompt("How many sodas do you want?");
+
+        function showMoney(num) {
+            num = Math.round(num * 100);
+
+            let dollars = Math.floor(num / 100);
+            let cents = num % 100;
+
+            if (cents < 10) {
+                return dollars + ".0" + cents;
+            } else {
+                return dollars + "." + cents;
+            }
+        }
+
+
+        let hotdogPrice = HOTDOG_PRICE * numDogs;
+        let fryPrice = FRY_PRICE * numFries;
+        let sodaPrice = SODA_PRICE * numSoda;
+
+        document.write("Number of hotdogs ordered: " + numDogs + "<br/>");
+        document.write("Total price of hotdogs: $" + showMoney(hotdogPrice) + "<br/><br/>");
+
+        document.write("Number of fries ordered: " + numFries + "<br/>");
+        document.write("Total price of fries: $" + showMoney(fryPrice) + "<br/><br/>");
+
+        document.write("Number of sodas ordered: " + numSoda + "<br/>");
+        document.write("Total price of soda: $" + showMoney(sodaPrice) + "<br/><br/>");
+
+        let subtotal = hotdogPrice + fryPrice + sodaPrice;
+        document.write("Subtotal before discount: $" + showMoney(subtotal) + "<br/><br/>");
+
+        if (subtotal >= 30) {
+            discount = subtotal * 0.1;
+            subtotal -= discount;
+        }
+        document.write("Subtotal afer discount (if applicable): $" + showMoney(subtotal) + "<br/><br/>");
+
+        let taxAmount = subtotal * 0.0625;
+        document.write("Tax Amount: $" + showMoney(taxAmount) + "<br/><br/>");
+
+        subtotal += taxAmount;
+        document.write("Final Total: $" + showMoney(subtotal));
+
+    </script>
+
+</body>
+
+</html>
